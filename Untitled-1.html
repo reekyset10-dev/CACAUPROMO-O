@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Chocolate Premium - Páscoa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+background:#2b1a12;
+color:white;
+}
+
+/* TOPO */
+
+header{
+background:#3b2316;
+padding:25px;
+text-align:center;
+font-size:40px;
+font-family:'Great Vibes', cursive;
+color:#f3d28a;
+}
+
+/* BANNER */
+
+.banner{
+
+background-image:url("https://images.unsplash.com/photo-1606313564200-e75d5e30476c");
+
+background-size:cover;
+background-position:center;
+
+padding:180px 20px 120px 20px;
+text-align:center;
+
+}
+
+.banner h1{
+
+font-family:'Cinzel', serif;
+font-size:60px;
+margin:0;
+color:white;
+
+}
+
+.banner h2{
+
+font-size:30px;
+color:white;
+
+}
+
+/* FRETE GRATIS */
+
+.frete{
+
+background:#f3d28a;
+color:black;
+text-align:center;
+padding:15px;
+font-weight:bold;
+font-size:18px;
+
+}
+
+/* PREÇO */
+
+.preco-destaque{
+
+text-align:center;
+margin-top:20px;
+
+}
+
+.preco-destaque h1{
+
+font-size:50px;
+color:#f3d28a;
+font-family:'Cinzel', serif;
+
+}
+
+/* CONTADOR */
+
+.contador{
+
+text-align:center;
+font-size:28px;
+margin-top:10px;
+color:white;
+
+}
+
+/* PRODUTOS */
+
+.produtos{
+
+display:flex;
+justify-content:center;
+gap:40px;
+padding:60px 20px;
+flex-wrap:wrap;
+
+}
+
+.card{
+
+background:white;
+color:black;
+width:320px;
+border-radius:14px;
+padding:25px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+
+}
+
+.card img{
+
+width:100%;
+border-radius:10px;
+
+}
+
+.card h2{
+
+font-family:'Cinzel', serif;
+
+}
+
+.preco{
+
+font-size:34px;
+color:#c40000;
+font-weight:bold;
+
+}
+
+/* BOTÃO */
+
+.botao{
+
+background:#f3d28a;
+border:none;
+padding:16px;
+font-size:18px;
+border-radius:8px;
+cursor:pointer;
+margin-top:15px;
+width:100%;
+font-weight:bold;
+
+}
+
+.botao:hover{
+
+background:#e3bf6f;
+
+}
+
+footer{
+
+background:#3b2316;
+padding:30px;
+text-align:center;
+color:#f3d28a;
+
+}
+
+/* ALERTA DE COMPRA */
+
+.compra-popup{
+
+position:fixed;
+bottom:20px;
+left:20px;
+background:white;
+color:black;
+padding:15px;
+border-radius:10px;
+box-shadow:0 5px 20px rgba(0,0,0,0.5);
+display:none;
+font-size:14px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+Chocolate Premium
+
+</header>
+
+<div class="frete">
+
+🚚 FRETE GRÁTIS PARA TODO BRASIL
+
+</div>
+
+<section class="banner">
+
+<h1>PROMOÇÃO DE PÁSCOA</h1>
+
+<h2>Ovos extremamente recheados</h2>
+
+</section>
+
+<div class="preco-destaque">
+
+<h1>2 OVOS GRANDES POR R$29,99</h1>
+
+</div>
+
+<div class="contador">
+
+⏳ Oferta termina em: <span id="tempo"></span>
+
+</div>
+
+<section class="produtos">
+
+<div class="card">
+
+<img src="123.jpg">
+
+<h2>Ovo Recheado Gourmet</h2>
+
+<p>Chocolate ao leite com recheio escorrendo.</p>
+
+<p class="preco">R$29,99</p>
+
+<button class="botao" onclick="comprar()">
+
+Comprar Agora
+
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="ovo1.jpg">
+
+<h2>Ovo Extra Recheado</h2>
+
+<p>Casca grossa com recheio premium.</p>
+
+<p class="preco">R$29,99</p>
+
+<button class="botao" onclick="comprar()">
+
+Comprar Agora
+
+</button>
+
+</div>
+
+</section>
+
+<footer>
+
+Pagamento seguro via PIX
+
+</footer>
+
+<div class="compra-popup" id="popup"></div>
+
+<script>
+
+/* BOTÃO COMPRA */
+
+function comprar(){
+
+window.location.href="https://pay.kiwify.com.br/lUYM861"
+
+}
+
+/* CONTADOR REGRESSIVO */
+
+var tempo = 900;
+
+function atualizarContador(){
+
+var minutos = Math.floor(tempo / 60);
+
+var segundos = tempo % 60;
+
+document.getElementById("tempo").innerHTML = minutos + "m " + segundos + "s";
+
+tempo--;
+
+if(tempo < 0){
+
+tempo = 900;
+
+}
+
+}
+
+setInterval(atualizarContador,1000);
+
+/* ALERTA DE COMPRAS */
+
+var nomes = ["Carlos","Fernanda","João","Marcos","Patricia","Lucas","Ana","Rafael"];
+
+function mostrarCompra(){
+
+var nome = nomes[Math.floor(Math.random()*nomes.length)];
+
+var popup = document.getElementById("popup");
+
+popup.innerHTML = "🛒 " + nome + " acabou de comprar 2 ovos de páscoa";
+
+popup.style.display = "block";
+
+setTimeout(function(){
+
+popup.style.display="none";
+
+},4000);
+
+}
+
+setInterval(mostrarCompra,8000);
+
+</script>
+
+</body>
+
+</html>
